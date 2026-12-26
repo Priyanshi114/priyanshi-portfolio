@@ -33,17 +33,20 @@ const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 menuToggle.addEventListener("click", function () {
-  navLinks.classList.toggle("show");
+    navLinks.classList.toggle("show");
+
+    // Change hamburger icon when menu opens/closes
+    menuToggle.textContent = navLinks.classList.contains("show") ? "✕" : "☰";
 });
 
 // Close menu after clicking a navigation link
-
 const navigationItems = navLinks.querySelectorAll("a");
 
 navigationItems.forEach(function (item) {
-  item.addEventListener("click", function () {
-    navLinks.classList.remove("show");
-  });
+    item.addEventListener("click", function () {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+    });
 });
 
 // Contact Form Submission
